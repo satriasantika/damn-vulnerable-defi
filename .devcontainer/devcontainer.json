@@ -1,24 +1,10 @@
 {
-  "name": "Damn Vulnerable DeFi Devcontainer",
-
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "features": {
-  },
+  "name": "Damn Vulnerable DeFi (Foundry)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "NomicFoundation.hardhat-solidity",
-        "tintinweb.solidity-visual-auditor"
-      ],
-      "settings": {
-        "terminal.integrated.defaultProfile.linux": "zsh",
-        "terminal.integrated.profiles.linux": { "zsh": { "path": "/usr/bin/zsh" } }
-      }
+      "extensions": ["NomicFoundation.hardhat-solidity"]
     }
   },
-
-  "postCreateCommand": "zsh"
+  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && echo 'export PATH=\"$PATH:$HOME/.foundry/bin\"' >> ~/.bashrc && echo 'export PATH=\"$PATH:$HOME/.foundry/bin\"' >> ~/.zshrc && $HOME/.foundry/bin/foundryup && git submodule update --init --recursive"
 }
-
